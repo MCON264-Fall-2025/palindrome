@@ -4,26 +4,32 @@ public final class PalindromeWithTwoPointers {
     private PalindromeWithTwoPointers() { /* utility */ }
 
     /**
-     * Implement a method that uses the two-pointer technique
+     * Determines if a string is a palindrome using the two-pointer technique.
+     * Ignores case and non-alphanumeric characters.
      *
      * @param s input string (must not be null)
-     * @return true if palindrome
+     * @return true if the string is a palindrome, false otherwise
      * @throws IllegalArgumentException if s is null
      */
     public static boolean isPalindrome(String s) {
-        throw new IllegalArgumentException("Not implemented yet");
+        if (s == null) throw new IllegalArgumentException("Input cannot be null");
+
+        String cleaned = normalize(s);
+        int left = 0, right = cleaned.length() - 1;
+
+        while (left < right) {
+            if (cleaned.charAt(left) != cleaned.charAt(right)) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+
+        return true;
     }
 
-    // package-private for testing if needed
-    static String normalize(String s) {
-        StringBuilder sb = new StringBuilder(s.length());
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (Character.isLetterOrDigit(c)) {
-                sb.append(Character.toLowerCase(c));
-            }
-        }
-        return sb.toString();
+    public static String normalize(String s) {
+        if (s == null) throw new IllegalArgumentException("Input cannot be null");
+        return s.replaceAll("[^A-Za-z0-9]", "").toLowerCase();
     }
 }
-
