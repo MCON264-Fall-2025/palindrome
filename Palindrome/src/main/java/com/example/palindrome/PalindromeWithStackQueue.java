@@ -12,12 +12,12 @@ public class PalindromeWithStackQueue {
      * Use Stack and Queue provided by Java's standard library.
      */
     public static boolean isPalindrome(String s) {
-        Queue<Character> queue = new LinkedList<>();
-        Stack<Character> stack = new Stack<>();
-        boolean isPalindrome = true;
         if (s == null) {
             throw new IllegalArgumentException("Input string must not be null");
         }
+        Queue<Character> queue = new LinkedList<>();
+        Stack<Character> stack = new Stack<>();
+        boolean isPalindrome = true;
         s = normalize(s);
         for (char c : s.toCharArray()) {
             queue.add(c);
