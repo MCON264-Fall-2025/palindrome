@@ -1,7 +1,11 @@
 package com.example.palindrome;
 
+import java.util.LinkedList;
+
 public final class PalindromeWithTwoPointers {
-    private PalindromeWithTwoPointers() { /* utility */ }
+    private PalindromeWithTwoPointers() {
+        /* utility */
+    }
 
     /**
      * Implement a method that uses the two-pointer technique
@@ -11,7 +15,14 @@ public final class PalindromeWithTwoPointers {
      * @throws IllegalArgumentException if s is null
      */
     public static boolean isPalindrome(String s) {
-        throw new IllegalArgumentException("Not implemented yet");
+        if (s == null) throw new IllegalArgumentException("String is null");
+        String p = normalize(s);
+        int left = 0, right = p.length() - 1;
+        while (left < right)
+            if (p.charAt(left++) != p.charAt(right--))
+                return false;
+
+        return true;
     }
 
     // package-private for testing if needed
