@@ -21,7 +21,7 @@ public class PalindromeWithStackQueue {
             stack.push(p.charAt(i));
             queue.add(p.charAt(i));
         }
-        while (!stack.isEmpty() || !queue.isEmpty()) {
+        while (!stack.isEmpty() && !queue.isEmpty()) {
             if (stack.pop() != queue.poll()) { return false; }
         }
         return true;

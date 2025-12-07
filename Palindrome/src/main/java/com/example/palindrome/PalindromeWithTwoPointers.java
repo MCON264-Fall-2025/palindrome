@@ -1,6 +1,5 @@
 package com.example.palindrome;
 
-import java.util.Deque;
 import java.util.LinkedList;
 
 public final class PalindromeWithTwoPointers {
@@ -18,11 +17,10 @@ public final class PalindromeWithTwoPointers {
     public static boolean isPalindrome(String s) {
         if (s == null) throw new IllegalArgumentException("String is null");
         String p = normalize(s);
-        Deque<Character> deque = new LinkedList<>();
-        for (int i = 0; i < p.length(); i++)
-            deque.add(p.charAt(i));
-        for  (int i = 0; i < p.length()/2; i++)
-            if (deque.removeFirst() != deque.removeLast()) return false;
+        int left = 0, right = p.length() - 1;
+        while (left < right)
+            if (p.charAt(left++) != p.charAt(right--))
+                return false;
 
         return true;
     }
